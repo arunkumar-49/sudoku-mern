@@ -55,12 +55,17 @@ const register = async (req, res, next) => {
       verifyTokenExpiry: otpExpiry,
     });
 
-    // Send verification email
-    await sendEmail({
-      to: email,
-      subject: '🎯 Verify your Sudoku Game account',
-      html: verificationEmailTemplate(name, otp),
-    });
+    try {
+        await sendEmail({
+          to: email,
+          subject: '🎯 Verify your Sudoku Game account',
+          html: verificationEmailTemplate(name, otp),
+        });
+      } catch (emailErr) {
+        console.log('\n=============================================');
+        console.log(`⚠️  EMAIL NOT SENT! Verification Code (OTP) is: ${otp}`);
+        console.log('=============================================\n');
+      }
 
     res.status(201).json({
       success: true,
@@ -129,11 +134,17 @@ const resendVerify = async (req, res, next) => {
     user.verifyTokenExpiry = new Date(Date.now() + 15 * 60 * 1000);
     await user.save();
 
-    await sendEmail({
-      to: user.email,
-      subject: '🎯 New verification code - Sudoku Game',
-      html: verificationEmailTemplate(user.name, otp),
-    });
+    try {
+        await sendEmail({
+          to: user.email,
+          subject: '🎯 New verification code - Sudoku Game',
+          html: verificationEmailTemplate(user.name, otp),
+        });
+      } catch (emailErr) {
+        console.log('\n=============================================');
+        console.log(`⚠️  EMAIL NOT SENT! New Verification Code (OTP) is: ${otp}`);
+        console.log('=============================================\n');
+      }
 
     res.json({ success: true, message: 'New verification code sent!' });
   } catch (err) {

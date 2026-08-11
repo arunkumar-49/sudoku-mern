@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Layout/Navbar';
+import Background from './components/Layout/Background';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -29,6 +30,7 @@ function GuestRoute({ children }) {
 function AppRoutes() {
   return (
     <>
+      <Background />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

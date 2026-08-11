@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Zap, Trophy, Calendar, Users, Shield, Star } from 'lucide-react';
+import { Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const DIFFICULTIES = [
   { key: 'easy', label: 'Easy', icon: '🌱', desc: '30-35 empty cells', mult: '1×', color: '#4ade80' },
@@ -18,6 +19,19 @@ const FEATURES = [
   { icon: '🔐', title: 'Google Sign-In', desc: 'Quick sign-in with Google. Email verification for extra security.' },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
+};
+
 export default function Home() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -27,75 +41,78 @@ export default function Home() {
   };
 
   return (
-    <div>
+    <motion.div initial="hidden" animate="show" variants={containerVariants}>
       {/* Hero */}
-      <section className="hero fade-in">
-        <div style={{ marginBottom: 16 }}>
-          <span style={{ fontSize: '4rem' }}>🎯</span>
-        </div>
-        <h1>
+      <section className="hero">
+        <motion.div variants={itemVariants} style={{ marginBottom: 16 }}>
+          <span style={{ fontSize: '4rem', filter: 'drop-shadow(0 0 20px rgba(108,99,255,0.6))' }}>🎯</span>
+        </motion.div>
+        <motion.h1 variants={itemVariants}>
           Master the Art of{' '}
           <span className="gradient-text">Sudoku</span>
-        </h1>
-        <p>
+        </motion.h1>
+        <motion.p variants={itemVariants}>
           Challenge your mind with four difficulty levels, compete on global leaderboards,
           and tackle a fresh daily challenge every day.
-        </p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button className="btn btn-primary btn-lg" onClick={() => startGame('medium')}>
+        </motion.p>
+        <motion.div variants={itemVariants} style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button className="btn btn-primary btn-lg pulse-hover" onClick={() => startGame('medium')}>
             <Zap size={18} /> Play Now
           </button>
           {!user && (
-            <button className="btn btn-outline btn-lg" onClick={() => navigate('/register')}>
+            <button className="btn btn-outline btn-lg glass-hover" onClick={() => navigate('/register')}>
               Create Account
             </button>
           )}
-        </div>
+        </motion.div>
         {!user && (
-          <p style={{ marginTop: 16, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <motion.p variants={itemVariants} style={{ marginTop: 16, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             🎮 Guest play available — no account needed!
-          </p>
+          </motion.p>
         )}
       </section>
 
       {/* Difficulty Selector */}
       <section className="page" style={{ paddingTop: 0 }}>
-        <h2 style={{ textAlign: 'center', marginBottom: 8, fontSize: '1.5rem', fontWeight: 700 }}>
+        <motion.h2 variants={itemVariants} style={{ textAlign: 'center', marginBottom: 8, fontSize: '1.5rem', fontWeight: 700 }}>
           Choose Your Challenge
-        </h2>
-        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: 32 }}>
+        </motion.h2>
+        <motion.p variants={itemVariants} style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: 32 }}>
           Higher difficulty = more score multiplier
-        </p>
-        <div className="difficulty-grid">
+        </motion.p>
+        <motion.div className="difficulty-grid" variants={containerVariants}>
           {DIFFICULTIES.map((d) => (
-            <div
+            <motion.div
               key={d.key}
-              className="difficulty-card"
+              variants={itemVariants}
+              whileHover={{ scale: 1.05, y: -5 }}
+              whileTap={{ scale: 0.95 }}
+              className="difficulty-card glass-card"
               style={{ '--diff-color': d.color }}
               onClick={() => startGame(d.key)}
             >
-              <div className="diff-icon">{d.icon}</div>
+              <div className="diff-icon" style={{ filter: `drop-shadow(0 0 10px ${d.color})` }}>{d.icon}</div>
               <div className="diff-name" style={{ color: d.color }}>{d.label}</div>
               <div className="diff-desc">{d.desc}</div>
               <div className="diff-multiplier">Score ×{d.mult}</div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Features */}
-        <h2 style={{ textAlign: 'center', margin: '64px 0 32px', fontSize: '1.5rem', fontWeight: 700 }}>
+        <motion.h2 variants={itemVariants} style={{ textAlign: 'center', margin: '64px 0 32px', fontSize: '1.5rem', fontWeight: 700 }}>
           Everything You Need
-        </h2>
-        <div className="features-grid">
+        </motion.h2>
+        <motion.div className="features-grid" variants={containerVariants}>
           {FEATURES.map((f) => (
-            <div key={f.title} className="feature-card">
+            <motion.div key={f.title} variants={itemVariants} whileHover={{ y: -5 }} className="feature-card glass-card">
               <div className="feature-icon">{f.icon}</div>
               <div className="feature-title">{f.title}</div>
               <div className="feature-desc">{f.desc}</div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
-    </div>
+    </motion.div>
   );
 }

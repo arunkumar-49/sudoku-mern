@@ -28,6 +28,6 @@ const DailyPuzzleSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-DailyPuzzleSchema.index({ date: 1 });
+// index on date is already created by unique:true above
 
 module.exports = mongoose.model('DailyPuzzle', DailyPuzzleSchema);
